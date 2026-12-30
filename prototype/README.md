@@ -32,5 +32,11 @@ which are named because they already appear on the public profile. Contributions
 tracked as commits + pull requests + issues; the calendar total additionally includes
 reviews and other contributions.
 
+## Verdict (2026-12-30)
+
+**B · Mission control** was chosen and promoted to `docs/` on `main` as the real
+dashboard (GitHub Pages). A · Annual report and C · Project atlas remain here on this
+branch as primary sources, along with the switcher prototype and `prototype/build_data.py`.
+
 This is a UI prototype — no tests, no production concerns. When a direction wins,
 rewrite it properly and drop the other variants and the switcher.
