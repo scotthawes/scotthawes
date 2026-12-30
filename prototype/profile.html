@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawes — profile page prototype</title>
+<!--
+  PROTOTYPE — throwaway design exploration, not production.
+  Question: what should a page summarising Shawes and the work contributed through
+  GitHub look like?
+
+  Three structurally different variants on one page, switchable with ?variant=A|B|C
+  (or ← / → arrow keys):
+    A · Annual report   — light editorial year-in-review
+    B · Mission control — dark interactive dashboard
+    C · Project atlas   — project-first treemap and dossiers
+
+  Run:  open prototype/profile.html
+    or  python3 -m http.server 8765 -d prototype   → http://localhost:8765/profile.html
+  Data: prototype/data.js, built by prototype/build_data.py (private repos are aggregated;
+  only PSP-latro, Virtual Garage and opencode-platform are named).
+-->
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body data-variant="A">
+<div id="app"></div>
+<div id="proto-switcher" role="region" aria-label="Prototype variant switcher"></div>
+<div id="b-tooltip" class="b-tooltip" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="prototype.js"></script>
+</body>
+</html>
