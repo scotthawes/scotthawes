@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Generate assets/banner.svg — the hero banner at the top of the profile README.
 
-Run from the repo root:  python3 scripts/make_banner.py
+Run from anywhere:  python3 scripts/make_banner.py
+The heatmap motif on the right is the last 13 weeks of the real contribution calendar
+from data/github_snapshot.json (refresh it with scripts/fetch_github_data.py). Without
+a snapshot it falls back to a deterministic decorative pattern.
+
 The output is deterministic (fixed RNG seed), so regenerate and diff after editing.
 """
 from __future__ import annotations
 
+import json
 import random
+from datetime import date, timedelta
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOT = ROOT / "data" / "github_snapshot.json"
 
 W, H = 1200, 300
 COLS, ROWS = 13, 7
@@ -27,21 +36,46 @@ GREEN_LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
 BLUE_LEVELS = ["#161b22", "#0d2d5e", "#144a9c", "#1f6feb", "#58a6ff"]
 
 
+def _recent_levels(snapshot: dict) -> dict[tuple[int, int], int]:
+    """Last COLS weeks of the real contribution calendar, keyed (col, row)."""
+    days = snapshot["contributions"]["days"]
+    first = date.fromisoformat(days[0]["date"])
+    first_sunday = first - timedelta(days=(first.weekday() + 1) % 7)
+    indexed = []
+    for d in days:
+        delta = (date.fromisoformat(d["date"]) - first_sunday).days
+        indexed.append((delta // 7, delta % 7, d["level"]))
+    last_col = max(col for col, _, _ in indexed)
+    start = last_col - (COLS - 1)
+    return {(col - start, row): level for col, row, level in indexed if col >= start}
+
+
 def heatmap_cells(rng: random.Random) -> list[str]:
     out: list[str] = []
     x0 = W - 64 - (COLS * PITCH - (PITCH - CELL))
     y0 = (H - (ROWS * PITCH - (PITCH - CELL))) // 2
+
+    real: dict[tuple[int, int], int] | None = None
+    if SNAPSHOT.exists():
+        real = _recent_levels(json.loads(SNAPSHOT.read_text(encoding="utf-8")))
+
     blue_cells = {(3, 2), (7, 5), (9, 1), (11, 4), (5, 6)}
     for col in range(COLS):
         for row in range(ROWS):
-            level = rng.choices([0, 1, 2, 3, 4], weights=[18, 20, 24, 22, 16])[0]
-            palette = BLUE_LEVELS if (col, row) in blue_cells else GREEN_LEVELS
-            fill = palette[level]
+            if real is not None:
+                if (col, row) not in real:
+                    continue
+                level = real[(col, row)]
+                fill = GREEN_LEVELS[level]
+            else:
+                level = rng.choices([0, 1, 2, 3, 4], weights=[18, 20, 24, 22, 16])[0]
+                palette = BLUE_LEVELS if (col, row) in blue_cells else GREEN_LEVELS
+                fill = palette[level]
             x = x0 + col * PITCH
             y = y0 + row * PITCH
             cls = ""
             delay = ""
-            if level >= 3 and rng.random() < 0.45:
+            if level >= 3 and rng.random() < (0.75 if real is not None else 0.45):
                 cls = ' class="pulse"'
                 delay = f' style="animation-delay: {rng.uniform(0, 3.5):.2f}s"'
             out.append(

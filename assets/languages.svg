@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="382" viewBox="0 0 900 382" role="img" aria-label="Language composition of 9 public repositories by share of code bytes. Overall: Dart 9.2 MB, Python 339 KB, JavaScript 706 KB, Shell 16 KB, HTML 40 KB, Other 34 KB.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#111a2b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1f6feb" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1f6feb" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="round">
+      <rect x="0.5" y="0.5" width="899" height="381" rx="14"/>
+    </clipPath>
+        <clipPath id="bar0"><rect x="216.0" y="62.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar1"><rect x="216.0" y="93.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar2"><rect x="216.0" y="124.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar3"><rect x="216.0" y="155.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar4"><rect x="216.0" y="186.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar5"><rect x="216.0" y="217.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar6"><rect x="216.0" y="248.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar7"><rect x="216.0" y="279.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <clipPath id="bar8"><rect x="216.0" y="310.0" width="540.0" height="15.0" rx="7.5"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SFMono-Regular', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace; }
+      
+    </style>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="900" height="382" fill="url(#bg)"/>
+    <circle cx="870" cy="0" r="230" fill="url(#glow)"/>
+    <text x="24" y="34" class="sans" font-size="16" font-weight="700" fill="#e6edf3">Language mix by repository</text>
+    <text x="876" y="34" class="mono" font-size="11.5" fill="#8b949e" text-anchor="end">public non-fork repos · share of bytes (GitHub Linguist)</text>
+    <text x="24" y="73.5" class="mono" font-size="12" fill="#c9d1d9">miles-and-metal</text>
+    <text x="876" y="73.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">9.2 MB</text>
+    <rect x="216.0" y="62.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar0)">
+      <rect x="216.0" y="62.0" width="540.03" height="15.0" fill="#00b4ab"/>
+    </g>
+    <text x="24" y="104.5" class="mono" font-size="12" fill="#c9d1d9">opencode-model-monitor</text>
+    <text x="876" y="104.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">647 KB</text>
+    <rect x="216.0" y="93.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar1)">
+      <rect x="216.0" y="93.0" width="535.26" height="15.0" fill="#f1e05a"/>
+      <rect x="750.91" y="93.0" width="4.59" height="15.0" fill="#89e051"/>
+      <rect x="755.15" y="93.0" width="0.85" height="15.0" fill="#6e7681"/>
+    </g>
+    <text x="24" y="135.5" class="mono" font-size="12" fill="#c9d1d9">foundation-models-vn1-vn2</text>
+    <text x="876" y="135.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">185 KB</text>
+    <rect x="216.0" y="124.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar2)">
+      <rect x="216.0" y="124.0" width="536.68" height="15.0" fill="#3572a5"/>
+      <rect x="752.33" y="124.0" width="3.67" height="15.0" fill="#89e051"/>
+    </g>
+    <text x="24" y="166.5" class="mono" font-size="12" fill="#c9d1d9">r4blog</text>
+    <text x="876" y="166.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">93 KB</text>
+    <rect x="216.0" y="155.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar3)">
+      <rect x="216.0" y="155.0" width="118.31" height="15.0" fill="#f1e05a"/>
+      <rect x="334.41" y="155.0" width="229.44" height="15.0" fill="#e34c26"/>
+      <rect x="563.51" y="155.0" width="192.49" height="15.0" fill="#6e7681"/>
+    </g>
+    <text x="24" y="197.5" class="mono" font-size="12" fill="#c9d1d9">job-apply</text>
+    <text x="876" y="197.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">71 KB</text>
+    <rect x="216.0" y="186.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar4)">
+      <rect x="216.0" y="186.0" width="540.0" height="15.0" fill="#3572a5"/>
+    </g>
+    <text x="24" y="228.5" class="mono" font-size="12" fill="#c9d1d9">19th-private-alpha</text>
+    <text x="876" y="228.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">70 KB</text>
+    <rect x="216.0" y="217.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar5)">
+      <rect x="216.0" y="217.0" width="540.0" height="15.0" fill="#3572a5"/>
+    </g>
+    <text x="24" y="259.5" class="mono" font-size="12" fill="#c9d1d9">opencode-ebay-browse</text>
+    <text x="876" y="259.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">45 KB</text>
+    <rect x="216.0" y="248.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar6)">
+      <rect x="216.0" y="248.0" width="514.12" height="15.0" fill="#f1e05a"/>
+      <rect x="729.77" y="248.0" width="26.23" height="15.0" fill="#89e051"/>
+    </g>
+    <text x="24" y="290.5" class="mono" font-size="12" fill="#c9d1d9">synthetic-loss-triangle</text>
+    <text x="876" y="290.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">14 KB</text>
+    <rect x="216.0" y="279.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar7)">
+      <rect x="216.0" y="279.0" width="540.0" height="15.0" fill="#3572a5"/>
+    </g>
+    <text x="24" y="321.5" class="mono" font-size="12" fill="#c9d1d9">fabric-ops</text>
+    <text x="876" y="321.5" class="mono" font-size="11" fill="#8b949e" text-anchor="end">4 KB</text>
+    <rect x="216.0" y="310.0" width="540.0" height="15.0" rx="7.5" fill="#161b22"/>
+    <g clip-path="url(#bar8)">
+      <rect x="216.0" y="310.0" width="540.0" height="15.0" fill="#89e051"/>
+    </g>
+    <rect x="240.8" y="350.0" width="9.0" height="9.0" rx="2" fill="#00b4ab"/>
+    <text x="254.8" y="359.5" class="sans" font-size="12" fill="#8b949e">Dart</text>
+    <rect x="303.2" y="350.0" width="9.0" height="9.0" rx="2" fill="#3572a5"/>
+    <text x="317.2" y="359.5" class="sans" font-size="12" fill="#8b949e">Python</text>
+    <rect x="378.8" y="350.0" width="9.0" height="9.0" rx="2" fill="#f1e05a"/>
+    <text x="392.8" y="359.5" class="sans" font-size="12" fill="#8b949e">JavaScript</text>
+    <rect x="480.8" y="350.0" width="9.0" height="9.0" rx="2" fill="#89e051"/>
+    <text x="494.8" y="359.5" class="sans" font-size="12" fill="#8b949e">Shell</text>
+    <rect x="549.8" y="350.0" width="9.0" height="9.0" rx="2" fill="#e34c26"/>
+    <text x="563.8" y="359.5" class="sans" font-size="12" fill="#8b949e">HTML</text>
+    <rect x="612.2" y="350.0" width="9.0" height="9.0" rx="2" fill="#6e7681"/>
+    <text x="626.2" y="359.5" class="sans" font-size="12" fill="#8b949e">Other</text>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="381" rx="14" fill="none" stroke="#30363d" stroke-width="1"/>
+</svg>
