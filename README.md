@@ -10,6 +10,12 @@ I work where **actuarial modelling meets modern ML** — tabular foundation mode
 pipelines and explainability — and build sharp little **developer tools** around OpenCode.
 The rest of the time I port games to handhelds, poke at car electronics and run a homelab.
 
+<p align="center">
+  <a href="https://scotthawes.github.io/scotthawes/"><img src="https://img.shields.io/badge/Interactive_dashboard_%E2%86%92-1f6feb?style=for-the-badge&logo=githubpages&logoColor=white" alt="Open the interactive dashboard" /></a>
+</p>
+
+**▶ [Mission control](https://scotthawes.github.io/scotthawes/)** — an interactive summary of the last twelve months on GitHub: a hoverable contribution calendar, a filterable repository ledger, language mix and affiliations.
+
 ## 🔭 Now
 
 - Porting a game loop to the PlayStation Portable in C — **[EBOOT-Labs/pspalatro](https://github.com/EBOOT-Labs/pspalatro)**
@@ -53,4 +59,4 @@ Also contributing to **[IFoA-ADSWP/tabular-foundation-model](https://github.com/
   <img src="assets/weekday.svg" alt="Contributions by weekday — Thursday peaks at 2,534" width="100%" />
 </p>
 
-<sub>Generated from a public GitHub snapshot (2026-12-30) by [`scripts/fetch_github_data.py`](scripts/fetch_github_data.py) and [`scripts/make_charts.py`](scripts/make_charts.py); the banner comes from [`scripts/make_banner.py`](scripts/make_banner.py). Refresh with `python3 scripts/fetch_github_data.py && python3 scripts/make_charts.py && python3 scripts/make_banner.py`.</sub>
+<sub>Generated from a public GitHub snapshot (2026-12-30) by [`scripts/fetch_github_data.py`](scripts/fetch_github_data.py) and [`scripts/make_charts.py`](scripts/make_charts.py); the banner comes from [`scripts/make_banner.py`](scripts/make_banner.py). Refresh with `python3 scripts/fetch_github_data.py && python3 scripts/make_charts.py && python3 scripts/make_banner.py`. The interactive dashboard lives in [`docs/`](docs/index.html); refresh its data with `python3 scripts/build_dashboard.py`.</sub>

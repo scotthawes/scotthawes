@@ -1,0 +1,178 @@
+/* Shawes — GitHub dashboard. Static page, no external CSS. */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(900px 520px at 88% -12%, rgba(31, 111, 235, .16), transparent 62%), #0b0f16;
+  color: #e6edf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; border-radius: 4px; }
+
+.mono, .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ */
+/* Shell                                                               */
+/* ------------------------------------------------------------------ */
+.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 26px 20px 24px;
+  border-right: 1px solid #1f2937;
+  background: rgba(10, 14, 21, .88);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.id { display: flex; align-items: center; gap: 12px; }
+.id-avatar { position: relative; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #1f2937; border: 1px solid #30363d; flex: none; display: grid; place-items: center; }
+.id-monogram { font-family: Georgia, "Times New Roman", serif; font-size: 22px; color: #7ee787; }
+.id-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.id-name { font-weight: 700; font-size: 16px; }
+.id-login { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; color: #8b949e; }
+.bio { font-size: 12.5px; line-height: 1.6; color: #9aa4b2; margin: 0; }
+.orgs { display: flex; flex-wrap: wrap; gap: 6px; }
+.org-chip { font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid #30363d; color: #c9d1d9; background: #111827; white-space: nowrap; }
+.nav { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.nav a { color: #9aa4b2; text-decoration: none; font-size: 13px; padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+.nav a:hover { background: #111827; color: #e6edf3; }
+.nav .nav-n { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #58a6ff; font-size: 10.5px; }
+.side-foot { margin-top: auto; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; color: #6e7681; line-height: 1.7; }
+.side-foot a { color: #8b949e; }
+
+.main { padding: 26px 30px 42px; max-width: 1200px; min-width: 0; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: -.015em; }
+.live { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: #8b949e; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: #3fb950; display: inline-block; box-shadow: 0 0 0 3px rgba(63, 185, 80, .18); }
+
+/* ------------------------------------------------------------------ */
+/* KPI tiles                                                           */
+/* ------------------------------------------------------------------ */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px 14px 12px; min-width: 0; }
+.kpi-val { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(19px, 2vw, 25px); font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: #8b949e; margin-top: 4px; }
+.kpi-sub { font-size: 10.5px; color: #6e7681; margin-top: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; line-height: 1.45; }
+
+/* ------------------------------------------------------------------ */
+/* Panels                                                              */
+/* ------------------------------------------------------------------ */
+.panel { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px 18px 16px; min-width: 0; }
+.panel + .panel { margin-top: 14px; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.panel-head h2 { margin: 0; font-size: 14px; letter-spacing: .01em; }
+.sub { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; color: #8b949e; }
+
+/* calendar heatmap */
+.cal-wrap { overflow-x: auto; padding-bottom: 4px; }
+.cal svg { display: block; max-width: 100%; height: auto; }
+.cal text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.cal rect { transition: stroke .08s; }
+.cal rect:hover { stroke: #e6edf3; stroke-width: 1.5; }
+.cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 8px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #8b949e; }
+.cal-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.cal-tooltip {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  background: #e6edf3;
+  color: #0d1117;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity .08s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+  white-space: nowrap;
+}
+.cal-tooltip.is-on { opacity: 1; }
+
+/* month + weekday bars */
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px; }
+.grid-2.even { grid-template-columns: 1fr 1fr; }
+.months { display: flex; align-items: flex-end; gap: 7px; height: 164px; padding-top: 16px; }
+.month { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: 100%; }
+.month-bar { width: 100%; max-width: 30px; background: linear-gradient(180deg, #58a6ff, #1f6feb); border-radius: 4px 4px 0 0; min-height: 2px; }
+.month.is-peak .month-bar { background: linear-gradient(180deg, #7ee787, #2ea043); }
+.month-lbl { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #8b949e; }
+.weekdays { display: flex; align-items: flex-end; gap: 9px; height: 164px; padding: 16px 2px 0; }
+.wd { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; }
+.wd-bar { width: 100%; max-width: 32px; background: linear-gradient(180deg, #58a6ff, #1f6feb); border-radius: 4px 4px 0 0; min-height: 2px; }
+.wd.is-peak .wd-bar { background: linear-gradient(180deg, #7ee787, #2ea043); }
+.wd-lbl { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #8b949e; }
+.wd-val { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9.5px; color: #c9d1d9; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ */
+/* Repository explorer                                                 */
+/* ------------------------------------------------------------------ */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-btn { font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid #30363d; background: #0d1117; color: #9aa4b2; cursor: pointer; }
+.chip-btn:hover { color: #e6edf3; border-color: #8b949e; }
+.chip-btn.is-active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.sort { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #8b949e; white-space: nowrap; }
+.sort select { font: inherit; font-size: 11.5px; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 4px 8px; }
+.table-wrap { overflow-x: auto; }
+.repo-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 660px; }
+.repo-table th { font-weight: 500; text-align: right; color: #8b949e; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 0 8px 8px; border-bottom: 1px solid #1f2937; white-space: nowrap; }
+.repo-table th:first-child { text-align: left; }
+.repo-table td { padding: 8px; border-bottom: 1px solid #182231; vertical-align: middle; }
+.repo-table tr:last-child td { border-bottom: none; }
+.repo-table tbody tr:hover td { background: #0d1420; }
+.repo { display: flex; align-items: center; gap: 9px; min-width: 200px; }
+.repo-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.repo-name { font-weight: 600; color: #e6edf3; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; display: inline-block; vertical-align: bottom; }
+a.repo-name:hover { color: #58a6ff; }
+.repo-sub { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #6e7681; margin-top: 2px; white-space: nowrap; }
+.lock { font-size: 9.5px; color: #d29922; border: 1px solid #4d3a12; background: #221a08; border-radius: 4px; padding: 1px 5px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; flex: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.cell-num { text-align: right; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: #c9d1d9; white-space: nowrap; }
+.cell-num.total { color: #fff; font-weight: 600; }
+.mini { height: 8px; border-radius: 4px; background: #0d1117; overflow: hidden; display: flex; min-width: 100px; }
+.mini span { display: block; height: 100%; }
+
+/* donut + affiliation */
+.donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-wrap svg { flex: none; }
+.legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; min-width: 190px; flex: 1; }
+.leg { display: flex; align-items: center; gap: 8px; }
+.leg-name { flex: 1; color: #c9d1d9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leg-name small { color: #6e7681; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; }
+.leg-val { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #8b949e; font-size: 10.5px; white-space: nowrap; min-width: 48px; text-align: right; }
+.split { display: flex; height: 24px; border-radius: 7px; overflow: hidden; margin: 6px 0 14px; gap: 2px; }
+.split span { display: block; height: 100%; }
+.streaks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #1f2937; }
+.streak b { display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 16px; color: #e6edf3; font-variant-numeric: tabular-nums; }
+.streak span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e7681; }
+
+.foot { margin-top: 20px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; color: #6e7681; line-height: 1.75; }
+.foot a { color: #8b949e; }
+
+@media (max-width: 1040px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; border-right: none; border-bottom: 1px solid #1f2937; padding: 20px 18px 16px; gap: 12px; }
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .side-foot { margin-top: 0; }
+  .main { padding: 20px 16px 32px; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2, .grid-2.even { grid-template-columns: 1fr; }
+  .panel + .panel { margin-top: 14px; }
+}
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
