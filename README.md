@@ -1,52 +1,50 @@
-# Shawes
-
-Actuarial data science, developer tooling, and the occasional handheld port.
-
-I build around tabular foundation models, actuarial reserving and the OpenCode
-ecosystem — mostly in Python and JavaScript, with Rust, Dart and C when the
-problem calls for them.
-
-## Featured projects
-
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [opencode-ebay-browse](https://github.com/scotthawes/opencode-ebay-browse) | Read-only eBay UK search plugin and CLI for OpenCode, on the official Browse API | JavaScript |
-| [opencode-model-monitor](https://github.com/scotthawes/opencode-model-monitor) | Passive monitoring for OpenCode hosted models: pricing, quota, config pins and spend | JavaScript |
-| [foundation-models-vn1-vn2](https://github.com/scotthawes/foundation-models-vn1-vn2) | Do tabular and time-series foundation models beat simple baselines? Two forecasting competitions, one narrow question | Python |
-| [synthetic-loss-triangle](https://github.com/scotthawes/synthetic-loss-triangle) | Deterministic 10 × 10 loss triangle for exercising reserving pipelines — a shape demo, not a benchmark | Python |
-| [miles-and-metal](https://github.com/scotthawes/miles-and-metal) | Soleus: offline, ad-free strength and running training for Android and iOS | Dart · Flutter |
-| [fabric-ops](https://github.com/scotthawes/fabric-ops) | Dated research pack on deploying and administering Microsoft Fabric | Docs · Shell |
-| [job-apply](https://github.com/scotthawes/job-apply) | Approval-gated LinkedIn Easy Apply helper: CV routing, answer-bank packets, tracker | Python |
-
-## Also contributing to
-
-- **[IFoA-ADSWP/tabular-foundation-model](https://github.com/IFoA-ADSWP/tabular-foundation-model)** — Actuarial Data Science Working Party: benchmarks, evidence and reports on tabular foundation models for insurance modelling.
-- **[EBOOT-Labs/pspalatro](https://github.com/EBOOT-Labs/pspalatro)** — Balatro's game loop reimplemented in C for the PlayStation Portable (no game assets — supply your own copy).
-
-## Private work
-
-Some projects live in private repositories. Happy to talk about them:
-
-- **Virtual Garage** — UK car database and ownership log (Rust)
-- **PSP-latro** — limited fan-port of Balatro for the PSP (C · PSPSDK)
-- **opencode-platform** — multi-agent workflow harness: message bus, healthcheck, gates, traces
-
-## Toolbox
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
-![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-## GitHub at a glance
+<p align="center">
+  <img src="assets/banner.svg" alt="Shawes — actuarial data science, developer tooling, handheld ports" width="100%" />
+</p>
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=scotthawes&theme=github_dark" alt="Profile summary" width="700" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1500&color=58A6FF&center=true&vCenter=true&width=660&lines=Tabular+ML+%26+actuarial+reserving;OpenCode+plugins+%26+model+monitoring;Porting+Balatro+to+the+PlayStation+Portable;OBD-II%2C+homelab+%26+old+cars" alt="What I build" />
+</p>
+
+I work where **actuarial modelling meets modern ML** — tabular foundation models, reserving
+pipelines and explainability — and build sharp little **developer tools** around OpenCode.
+The rest of the time I port games to handhelds, poke at car electronics and run a homelab.
+
+## 🔭 Now
+
+- Porting a game loop to the PlayStation Portable in C — **[EBOOT-Labs/pspalatro](https://github.com/EBOOT-Labs/pspalatro)**
+- Building **[Soleus](https://github.com/scotthawes/miles-and-metal)** *(miles-and-metal)* — an offline-first training app for Android and iOS
+- Wiring eBay UK into OpenCode with **[opencode-ebay-browse](https://github.com/scotthawes/opencode-ebay-browse)**
+- Keeping a private UK car database, **Virtual Garage**, on the road in Rust
+
+## 🚀 Featured projects
+
+| | |
+| :--- | :--- |
+| **[foundation-models-vn1-vn2](https://github.com/scotthawes/foundation-models-vn1-vn2)**<br/>Do foundation models beat a moving average? TabPFN, Chronos and TimesFM on two forecasting competitions.<br/>![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![updated](https://img.shields.io/github/last-commit/scotthawes/foundation-models-vn1-vn2?style=flat-square&label=updated) | **[synthetic-loss-triangle](https://github.com/scotthawes/synthetic-loss-triangle)**<br/>Deterministic 10 × 10 loss triangle for exercising reserving pipelines — a shape demo, not a benchmark.<br/>![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![updated](https://img.shields.io/github/last-commit/scotthawes/synthetic-loss-triangle?style=flat-square&label=updated) |
+| **[opencode-ebay-browse](https://github.com/scotthawes/opencode-ebay-browse)**<br/>Read-only eBay UK search plugin and CLI for OpenCode, on the official Browse API.<br/>![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![updated](https://img.shields.io/github/last-commit/scotthawes/opencode-ebay-browse?style=flat-square&label=updated) | **[opencode-model-monitor](https://github.com/scotthawes/opencode-model-monitor)**<br/>Passive monitoring microservice for OpenCode hosted models: pricing, quota, config pins, spend and alerts.<br/>![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![updated](https://img.shields.io/github/last-commit/scotthawes/opencode-model-monitor?style=flat-square&label=updated) |
+| **[EBOOT-Labs/pspalatro](https://github.com/EBOOT-Labs/pspalatro)**<br/>Balatro's game loop reimplemented in C for the PlayStation Portable — content-complete, developed in the open.<br/>![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) ![updated](https://img.shields.io/github/last-commit/EBOOT-Labs/pspalatro?style=flat-square&label=updated) | **[miles-and-metal](https://github.com/scotthawes/miles-and-metal)**<br/>Soleus: offline, ad-free strength and running training for Android and iOS. No account, no ads, no internet permission.<br/>![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) ![updated](https://img.shields.io/github/last-commit/scotthawes/miles-and-metal?style=flat-square&label=updated) |
+| **[fabric-ops](https://github.com/scotthawes/fabric-ops)**<br/>Dated research pack on deploying and administering Microsoft Fabric: identity, capacity, CI/CD, governance.<br/>![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![updated](https://img.shields.io/github/last-commit/scotthawes/fabric-ops?style=flat-square&label=updated) | **[job-apply](https://github.com/scotthawes/job-apply)**<br/>Approval-gated LinkedIn Easy Apply helper: CV routing, answer-bank packets, tracker and company blacklist.<br/>![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![updated](https://img.shields.io/github/last-commit/scotthawes/job-apply?style=flat-square&label=updated) |
+
+Also contributing to **[IFoA-ADSWP/tabular-foundation-model](https://github.com/IFoA-ADSWP/tabular-foundation-model)** — the Actuarial Data Science Working Party's benchmarks, evidence and reports on tabular foundation models for insurance modelling.
+
+## 🧰 Toolbox
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=py,js,dart,flutter,rust,c,swift,bash,githubactions,linux,git,github&theme=dark" alt="Python, JavaScript, Dart, Flutter, Rust, C, Swift, Bash, GitHub Actions, Linux, Git, GitHub" />
+</p>
+
+## 🧩 Beyond the keyboard
+
+- 🕹️ **Handheld homebrew** — Balatro on the PSP: the public *pspalatro* port and a deeper private fan-port, plus save files and plugin notes from a modded memory stick.
+- 🚗 **Cars & diagnostics** — *Virtual Garage*, a UK car database and ownership log in Rust, and `obd-scan`, talking to a cheap ELM327 Bluetooth OBD-II adapter from macOS without the vendor app.
+- 🏠 **Homelab** — LAN inventory, local DNS and segmentation notes in a private `home-network` repo, plus a TOGUARD NVR surveillance setup documented in the open.
+- 🎛️ **Devices & tinkering** — de-Googling a Galaxy phone (*minimal-phone*), sim-racing pedal mods, and a preference for tools that work offline.
+
+## 📊 GitHub, in numbers
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=scotthawes&bg_color=0d1117&color=58a6ff&line=3fb950&point=ffffff&area=true&hide_border=true" alt="Contribution activity graph" width="100%" />
 </p>
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=scotthawes&theme=github_dark" alt="Top languages by repository" width="340" />
@@ -56,4 +54,4 @@ Some projects live in private repositories. Happy to talk about them:
   <img src="https://streak-stats.demolab.com?user=scotthawes&theme=github-dark-blue&hide_border=true" alt="Contribution streak" width="495" />
 </p>
 
-<sub>Cards count public activity only.</sub>
+<sub>Cards count public activity only. Banner generated by [`scripts/make_banner.py`](scripts/make_banner.py).</sub>
